@@ -12,3 +12,12 @@ records remain valid.
 
 Do not delete or rename these migrations. Future Django or database upgrades
 must test both a clean schema and an import of the recovered SDMS data.
+
+## Packaging metadata
+
+The Django constraint is written as `django = ">=3.2"`, and the package
+builds with `poetry-core`. The previous constraint (`^3.2 || >=4.0`), built
+with the legacy `poetry` backend, produced the metadata
+`django (>=3.2,<4.0 || >=4.0)`, which current pip rejects as invalid, so the
+SDMS site could no longer install this fork from a fresh environment. The
+built wheel's file list is unchanged by the backend switch.
